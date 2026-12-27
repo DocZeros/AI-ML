@@ -2,7 +2,7 @@
 
 > **Status:** In Progress — prototyping a hybrid retrieval and guarded agent workflow over TLS and cryptographic RFCs.
 
-Multi-hop questions in protocol specifications (e.g., tracing cross-references between handshake rules, extensions, cipher suites, and deprecation notes) frequently break flat top-$k$ vector retrieval. This repository is a small, inspectable harness for comparing retrieval modes, validating Cypher queries before execution, and logging failure modes instead of hiding them.
+Multi-hop questions in protocol specifications (e.g., tracing cross-references between handshake rules, extensions, cipher suites, and deprecation notes) frequently break flat top-k vector retrieval. This repository is a small, inspectable harness for comparing retrieval modes, validating Cypher queries before execution, and logging failure modes instead of hiding them.
 
 ## Planned Architecture
 

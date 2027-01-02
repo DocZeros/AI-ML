@@ -1,0 +1,35 @@
+name: RFSee CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rfsee
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip numpy scikit-learn pydantic pytest
+
+      - name: Ingest RFC corpus
+        run: python src/input.py -corpus data/rfcSample -out src/data/processed/graph_chunks.jsonl
+
+      - name: Run unit tests
+        run: python -m pytest tests/test_harness.py -v
+
+      - name: Run evaluation harness
+        run: python src/eval/run_eval.py

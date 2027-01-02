@@ -22,17 +22,27 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pip numpy scikit-learn pydantic pytest
 
+      - name: Locate RFSee directory
+        run: |
+          INPUT_PY=$(find . -path "*/src/input.py" -print -quit)
+          if [ -z "$INPUT_PY" ]; then
+            echo "Could not find src/input.py in repository"
+            exit 1
+          fi
+          RFSEE_DIR=$(dirname "$(dirname "$INPUT_PY")")
+          echo "RFSEE_DIR=$RFSEE_DIR" >> "$GITHUB_ENV"
+
       - name: Ingest RFC corpus
         run: |
-          if [ -d "rfsee" ]; then cd rfsee; fi
+          cd "$RFSEE_DIR"
           python src/input.py -corpus data/rfcSample -out src/data/processed/graph_chunks.jsonl
 
       - name: Run unit tests
         run: |
-          if [ -d "rfsee" ]; then cd rfsee; fi
+          cd "$RFSEE_DIR"
           python -m pytest tests/test_harness.py -v
 
       - name: Run evaluation harness
         run: |
-          if [ -d "rfsee" ]; then cd rfsee; fi
+          cd "$RFSEE_DIR"
           python src/eval/run_eval.py

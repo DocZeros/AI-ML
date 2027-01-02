@@ -7,7 +7,7 @@ TL;DR - I made this tool a while back when working for an internship in order to
 It ingests RFCs (some of the RFCs I was reading are in data/rfcSample/), creates both vector baseline (TF-IDF index) and hybrid baseline, and allows you to read for missing hops and flag ambiguities.   
 
 ## How to Run It
-All commands below assume your working directory is `rfsee/`:  
+All commands below assume your working directory is `Graphs/`:  
 ### A. Ingest RFCs into Graph Chunks
 Parses raw `.txt` RFCs in `data/rfcSample/` into section-level chunks with `cites_rfc` and `cites_section` edges:
 ```bash
